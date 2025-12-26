@@ -1,0 +1,72 @@
+<div class="formations-list-container">
+  <div class="header-section">
+    <div class="header-content">
+      <div class="header-badge">
+        <mat-icon>school</mat-icon>
+        <span>Catalogue complet</span>
+      </div>
+      <h1>Toutes nos formations</h1>
+      <p class="subtitle">Explorez notre catalogue de formations professionnelles</p>
+    </div>
+    
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Rechercher une formation</mat-label>
+        <input matInput [(ngModel)]="searchKeyword" (input)="filterFormations()" placeholder="Ex: DevOps, Cloud, IA...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="formations-grid" *ngIf="filteredFormations.length > 0; else noResults">
+    <mat-card *ngFor="let formation of filteredFormations" class="formation-card">
+      <div class="card-badge" [ngClass]="'niveau-' + formation.niveau">
+        <mat-icon>{{ formation.niveau === 'débutant' ? 'star' : formation.niveau === 'intermédiaire' ? 'stars' : 'military_tech' }}</mat-icon>
+        {{formation.niveau}}
+      </div>
+      
+      <mat-card-header>
+        <mat-card-title>{{formation.titre}}</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p class="description">{{formation.description}}</p>
+        
+        <div class="info-row">
+          <span class="info-item">
+            <mat-icon>schedule</mat-icon> 
+            <strong>{{formation.chargeHoraire}}h</strong>
+          </span>
+          <span class="info-item">
+            <mat-icon>bookmark</mat-icon> 
+            {{formation.categories[0]}}
+          </span>
+        </div>
+        
+        <div class="keywords">
+          <mat-chip *ngFor="let keyword of formation.motsCles.slice(0, 4)" class="keyword-chip">
+            <mat-icon>label</mat-icon>
+            {{keyword}}
+          </mat-chip>
+        </div>
+      </mat-card-content>
+      
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="goToDetail(formation.id)">
+          <mat-icon>event</mat-icon>
+          Voir les sessions
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <ng-template #noResults>
+    <div class="no-results">
+      <div class="no-results-icon">
+        <mat-icon>search_off</mat-icon>
+      </div>
+      <h3>Aucune formation trouvée</h3>
+      <p>Essayez avec d'autres mots-clés</p>
+    </div>
+  </ng-template>
+</div>

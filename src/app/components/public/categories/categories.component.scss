@@ -1,0 +1,200 @@
+.categories-container {
+  min-height: calc(100vh - 64px);
+
+  .header-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        mat-icon {
+          font-size: 1.2rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 0;
+      }
+    }
+  }
+
+  .categories-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+
+    .category-card {
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      position: relative;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(126, 34, 206, 0.2);
+        border-color: #7e22ce;
+
+        .card-icon {
+          transform: scale(1.1);
+
+          mat-icon {
+            transform: rotateY(360deg);
+          }
+        }
+
+        .explore-btn {
+          background: rgba(126, 34, 206, 0.1);
+        }
+      }
+
+      .card-icon {
+        width: 100%;
+        padding: 2.5rem 0 1.5rem;
+        transition: transform 0.3s;
+
+        mat-icon {
+          font-size: 4rem;
+          width: 4rem;
+          height: 4rem;
+          transition: transform 0.6s;
+        }
+
+        &.icon-cloud {
+          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-ai {
+          background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-security {
+          background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-web {
+          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-data {
+          background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-backend {
+          background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-devops {
+          background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+          mat-icon { color: white; }
+        }
+
+        &.icon-default {
+          background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+          mat-icon { color: white; }
+        }
+      }
+
+      mat-card-content {
+        padding: 1.5rem;
+
+        h3 {
+          margin: 0 0 1rem;
+          color: #1e293b;
+          font-size: 1.3rem;
+          font-weight: 700;
+        }
+
+        .formations-count {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.3rem;
+          color: #64748b;
+          margin: 0 0 1.5rem;
+          font-size: 0.95rem;
+
+          mat-icon {
+            font-size: 1.1rem;
+            width: 1.1rem;
+            height: 1.1rem;
+          }
+        }
+
+        .explore-btn {
+          width: 100%;
+          font-weight: 600;
+          transition: background 0.3s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+
+          mat-icon {
+            transition: transform 0.3s;
+          }
+
+          &:hover mat-icon {
+            transform: translateX(4px);
+          }
+        }
+      }
+    }
+  }
+
+  .no-categories {
+    text-align: center;
+    padding: 4rem;
+    color: #999;
+
+    mat-icon {
+      font-size: 4rem;
+      width: 4rem;
+      height: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+  }
+}

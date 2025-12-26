@@ -1,0 +1,110 @@
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <mat-icon>rocket_launch</mat-icon>
+        <span>Plateforme de Formation Professionnelle</span>
+      </div>
+      <h1>Développez vos compétences avec nos formations d'excellence</h1>
+      <p>Des formations certifiantes animées par des experts reconnus dans leurs domaines</p>
+      <div class="hero-buttons">
+        <button mat-raised-button color="primary" routerLink="/formations" class="cta-button">
+          <mat-icon>school</mat-icon>
+          Nos Formations
+        </button>
+        <button mat-stroked-button routerLink="/categories" class="secondary-button">
+          <mat-icon>category</mat-icon>
+          Voir les catégories
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <mat-card class="search-card">
+      <mat-card-content>
+        <div class="search-header">
+          <mat-icon class="search-icon">search</mat-icon>
+          <h2>Trouvez la formation qui vous correspond</h2>
+        </div>
+        <div class="search-box">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Rechercher par mots-clés</mat-label>
+            <input matInput [(ngModel)]="searchKeyword" (keyup.enter)="search()" placeholder="Ex: DevOps, Cloud, Intelligence Artificielle...">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+          <button mat-raised-button color="accent" (click)="search()" class="search-button">
+            <mat-icon>search</mat-icon>
+            Rechercher
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <section class="stats-section">
+    <h2 class="section-title">Nos chiffres clés</h2>
+    <div class="stats-grid">
+      <mat-card class="stat-card">
+        <div class="stat-icon-wrapper">
+          <mat-icon>school</mat-icon>
+        </div>
+        <h3>{{formations.length}}</h3>
+        <p>Formations certifiantes</p>
+      </mat-card>
+      <mat-card class="stat-card">
+        <div class="stat-icon-wrapper">
+          <mat-icon>event_available</mat-icon>
+        </div>
+        <h3>{{sessions.length}}</h3>
+        <p>Sessions programmées</p>
+      </mat-card>
+      <mat-card class="stat-card">
+        <div class="stat-icon-wrapper">
+          <mat-icon>workspace_premium</mat-icon>
+        </div>
+        <h3>{{formateurs.length}}</h3>
+        <p>Experts certifiés</p>
+      </mat-card>
+      <mat-card class="stat-card">
+        <div class="stat-icon-wrapper">
+          <mat-icon>category</mat-icon>
+        </div>
+        <h3>{{categories.length}}</h3>
+        <p>Domaines d'expertise</p>
+      </mat-card>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <h2 class="section-title">
+      <mat-icon>trending_up</mat-icon>
+      Formations les plus demandées
+    </h2>
+    <div class="formations-grid">
+      <mat-card *ngFor="let formation of formations.slice(0, 3)" class="formation-card" (click)="goToFormation(formation.id)">
+        <div class="card-badge" [ngClass]="'niveau-' + formation.niveau">
+          <mat-icon>{{ formation.niveau === 'débutant' ? 'star' : formation.niveau === 'intermédiaire' ? 'stars' : 'military_tech' }}</mat-icon>
+          {{formation.niveau}}
+        </div>
+        <mat-card-header>
+          <mat-card-title>{{formation.titre}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="formation-description">{{formation.description}}</p>
+          <div class="info">
+            <span class="info-item"><mat-icon>schedule</mat-icon> {{formation.chargeHoraire}}h</span>
+            <span class="info-item"><mat-icon>bookmark</mat-icon> {{formation.categories[0]}}</span>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary">
+            <mat-icon>arrow_forward</mat-icon>
+            Découvrir
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+</div>

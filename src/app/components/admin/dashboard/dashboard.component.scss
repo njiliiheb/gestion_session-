@@ -1,0 +1,88 @@
+.dashboard-container {
+  h1 {
+    margin-bottom: 2rem;
+    color: #333;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .stat-card {
+      transition: transform 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      mat-card-content {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+
+        .stat-icon {
+          mat-icon {
+            font-size: 3rem;
+            width: 3rem;
+            height: 3rem;
+          }
+        }
+
+        .stat-info {
+          h2 {
+            margin: 0;
+            font-size: 2rem;
+            color: #333;
+          }
+
+          p {
+            margin: 0.3rem 0 0;
+            color: #666;
+          }
+        }
+      }
+
+      &.formations .stat-icon mat-icon {
+        color: #667eea;
+      }
+
+      &.formateurs .stat-icon mat-icon {
+        color: #f093fb;
+      }
+
+      &.sessions .stat-icon mat-icon {
+        color: #4facfe;
+      }
+
+      &.candidats .stat-icon mat-icon {
+        color: #43e97b;
+      }
+
+      mat-card-actions {
+        border-top: 1px solid #eee;
+        padding: 0.5rem 1rem;
+      }
+    }
+  }
+
+  .recent-section {
+    mat-card {
+      mat-card-header {
+        margin-bottom: 1rem;
+      }
+
+      table {
+        width: 100%;
+      }
+
+      .no-data {
+        text-align: center;
+        padding: 2rem;
+        color: #999;
+      }
+    }
+  }
+}

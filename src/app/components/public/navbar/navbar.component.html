@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="container">
+    <a routerLink="/" class="logo">
+      <mat-icon>school</mat-icon>
+      <span>Gestion Sessions Formation</span>
+    </a>
+    
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>home</mat-icon>
+        Accueil
+      </a>
+      <a routerLink="/formations" routerLinkActive="active">
+        <mat-icon>book</mat-icon>
+        Formations
+      </a>
+      <a routerLink="/categories" routerLinkActive="active">
+        <mat-icon>category</mat-icon>
+        Catégories
+      </a>
+      <a routerLink="/admin-space" routerLinkActive="active" class="admin-link">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Administration
+      </a>
+    </div>
+  </div>
+</nav>

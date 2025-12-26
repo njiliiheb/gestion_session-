@@ -1,0 +1,114 @@
+<div class="formations-form-container">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{isEditMode ? 'Modifier la formation' : 'Nouvelle formation'}}</h1>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <form [formGroup]="formationForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Titre</mat-label>
+            <input matInput formControlName="titre" required>
+            <mat-error *ngIf="formationForm.get('titre')?.hasError('required')">
+              Le titre est obligatoire
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4" required></textarea>
+            <mat-error *ngIf="formationForm.get('description')?.hasError('required')">
+              La description est obligatoire
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Charge horaire</mat-label>
+            <input matInput type="number" formControlName="chargeHoraire" required>
+            <mat-hint>En heures</mat-hint>
+            <mat-error *ngIf="formationForm.get('chargeHoraire')?.hasError('required')">
+              La charge horaire est obligatoire
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Niveau</mat-label>
+            <mat-select formControlName="niveau" required>
+              <mat-option value="débutant">Débutant</mat-option>
+              <mat-option value="intermédiaire">Intermédiaire</mat-option>
+              <mat-option value="avancé">Avancé</mat-option>
+            </mat-select>
+            <mat-error *ngIf="formationForm.get('niveau')?.hasError('required')">
+              Le niveau est obligatoire
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Programme PDF (URL)</mat-label>
+            <input matInput formControlName="programmePdf" required>
+            <mat-hint>URL du fichier PDF</mat-hint>
+            <mat-error *ngIf="formationForm.get('programmePdf')?.hasError('required')">
+              Le lien du programme est obligatoire
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Catégories</mat-label>
+            <mat-chip-grid #chipGrid formControlName="categories">
+              <mat-chip-row *ngFor="let category of categories" (removed)="removeCategory(category)">
+                {{category}}
+                <button matChipRemove>
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            </mat-chip-grid>
+            <input
+              placeholder="Nouvelle catégorie..."
+              [matChipInputFor]="chipGrid"
+              (matChipInputTokenEnd)="addCategory($event)">
+            <mat-hint>Appuyez sur Entrée pour ajouter</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Mots-clés</mat-label>
+            <mat-chip-grid #chipGrid2 formControlName="motsCles">
+              <mat-chip-row *ngFor="let keyword of motsCles" (removed)="removeKeyword(keyword)">
+                {{keyword}}
+                <button matChipRemove>
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            </mat-chip-grid>
+            <input
+              placeholder="Nouveau mot-clé..."
+              [matChipInputFor]="chipGrid2"
+              (matChipInputTokenEnd)="addKeyword($event)">
+            <mat-hint>Appuyez sur Entrée pour ajouter</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="goBack()">Annuler</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!formationForm.valid">
+            <mat-icon>save</mat-icon>
+            {{isEditMode ? 'Mettre à jour' : 'Créer'}}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

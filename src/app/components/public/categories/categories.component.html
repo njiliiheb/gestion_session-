@@ -1,0 +1,38 @@
+<div class="categories-container">
+  <div class="header-section">
+    <div class="header-content">
+      <div class="header-badge">
+        <mat-icon>apps</mat-icon>
+        <span>Explorer par domaine</span>
+      </div>
+      <h1>Catégories de formations</h1>
+      <p class="subtitle">Découvrez nos formations classées par domaine d'expertise</p>
+    </div>
+  </div>
+
+  <div class="categories-grid" *ngIf="categories.length > 0; else noCategories">
+    <mat-card *ngFor="let category of categories" class="category-card" (click)="goToCategory(category)">
+      <div class="card-icon" [ngClass]="'icon-' + getCategoryClass(category)">
+        <mat-icon>{{getCategoryIcon(category)}}</mat-icon>
+      </div>
+      <mat-card-content>
+        <h3>{{category}}</h3>
+        <p class="formations-count">
+          <mat-icon>school</mat-icon>
+          {{getFormationsCount(category)}} formation{{getFormationsCount(category) > 1 ? 's' : ''}}
+        </p>
+        <button mat-button color="primary" class="explore-btn">
+          <span>Explorer</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <ng-template #noCategories>
+    <mat-card class="no-categories">
+      <mat-icon>category</mat-icon>
+      <p>Aucune catégorie disponible</p>
+    </mat-card>
+  </ng-template>
+</div>

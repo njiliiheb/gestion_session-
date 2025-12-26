@@ -1,0 +1,43 @@
+.candidats-form-container {
+  max-width: 800px;
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    h1 {
+      margin: 0;
+      color: #333;
+    }
+  }
+
+  mat-card {
+    form {
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+        mat-form-field.full-width {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+
+        button mat-icon {
+          margin-right: 0.5rem;
+        }
+      }
+    }
+  }
+}

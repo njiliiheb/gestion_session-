@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>Inscription à la session</h2>
+
+<mat-dialog-content>
+  <p class="formation-title">{{data.formation.titre}}</p>
+  <p class="session-dates">
+    Du {{data.session.dateDebut | date:'dd/MM/yyyy'}} au {{data.session.dateFin | date:'dd/MM/yyyy'}}
+  </p>
+
+  <form [formGroup]="inscriptionForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom" required>
+      <mat-error *ngIf="inscriptionForm.get('nom')?.hasError('required')">
+        Le nom est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="prenom" required>
+      <mat-error *ngIf="inscriptionForm.get('prenom')?.hasError('required')">
+        Le prénom est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" required>
+      <mat-error *ngIf="inscriptionForm.get('email')?.hasError('required')">
+        L'email est obligatoire
+      </mat-error>
+      <mat-error *ngIf="inscriptionForm.get('email')?.hasError('email')">
+        Email invalide
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Annuler</button>
+  <button mat-raised-button color="primary" [disabled]="!inscriptionForm.valid" (click)="onSubmit()">
+    Confirmer l'inscription
+  </button>
+</mat-dialog-actions>

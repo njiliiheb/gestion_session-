@@ -1,0 +1,119 @@
+<div class="formation-detail-container" *ngIf="formation; else loading">
+  <button mat-icon-button class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <mat-card class="formation-info">
+    <mat-card-header>
+      <mat-card-title>{{formation.titre}}</mat-card-title>
+      <mat-card-subtitle>
+        <mat-chip [color]="getNiveauColor(formation.niveau)">{{formation.niveau}}</mat-chip>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="description">{{formation.description}}</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <mat-icon>schedule</mat-icon>
+          <div>
+            <strong>Charge horaire</strong>
+            <p>{{formation.chargeHoraire}} heures</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>signal_cellular_alt</mat-icon>
+          <div>
+            <strong>Niveau</strong>
+            <p>{{formation.niveau}}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>category</mat-icon>
+          <div>
+            <strong>Catégories</strong>
+            <p>{{formation.categories.join(', ')}}</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <mat-icon>description</mat-icon>
+          <div>
+            <strong>Programme</strong>
+            <a [href]="formation.programmePdf" target="_blank">Télécharger le programme PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keywords-section">
+        <strong>Mots-clés :</strong>
+        <mat-chip *ngFor="let keyword of formation.motsCles">{{keyword}}</mat-chip>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="sessions-section">
+    <h2>Sessions disponibles</h2>
+
+    <div *ngIf="sessions.length > 0; else noSessions" class="sessions-grid">
+      <mat-card *ngFor="let session of sessions" class="session-card">
+        <mat-card-header>
+          <mat-card-title>Session {{session.id}}</mat-card-title>
+          <mat-card-subtitle>
+            <mat-chip [color]="isSessionFull(session) ? 'warn' : 'primary'">
+              {{session.candidatsInscrits.length}}/{{session.maxInscrits}} inscrits
+            </mat-chip>
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p>{{session.description}}</p>
+
+          <div class="session-info">
+            <div class="info-row">
+              <mat-icon>event</mat-icon>
+              <span>Du {{session.dateDebut | date:'dd/MM/yyyy'}} au {{session.dateFin | date:'dd/MM/yyyy'}}</span>
+            </div>
+
+            <div class="info-row">
+              <mat-icon>person</mat-icon>
+              <span>Formateur(s) : {{getFormateursNames(session.formateurIds)}}</span>
+            </div>
+
+            <div class="info-row" *ngIf="session.candidatsInscrits.length > 0">
+              <mat-icon>group</mat-icon>
+              <span>{{session.candidatsInscrits.length}} candidat(s) inscrit(s)</span>
+            </div>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button 
+            mat-raised-button 
+            color="primary" 
+            (click)="openInscriptionDialog(session)"
+            [disabled]="isSessionFull(session)">
+            <mat-icon>how_to_reg</mat-icon>
+            {{isSessionFull(session) ? 'Complet' : "S'inscrire"}}
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <ng-template #noSessions>
+      <mat-card class="no-sessions">
+        <mat-icon>event_busy</mat-icon>
+        <p>Aucune session disponible pour le moment</p>
+      </mat-card>
+    </ng-template>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+</ng-template>

@@ -1,0 +1,41 @@
+.formateurs-admin-container {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h1 {
+      margin: 0;
+      color: #333;
+    }
+
+    button mat-icon {
+      margin-right: 0.5rem;
+    }
+  }
+
+  mat-card {
+    .formateurs-table {
+      width: 100%;
+
+      th {
+        font-weight: 600;
+      }
+
+      td, th {
+        padding: 1rem;
+      }
+
+      mat-chip {
+        margin-right: 0.3rem;
+      }
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 2rem;
+      color: #999;
+    }
+  }
+}
